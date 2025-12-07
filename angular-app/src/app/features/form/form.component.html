@@ -1,0 +1,108 @@
+<form [formGroup]="birthForm" (ngSubmit)="onSubmit()" class="birth-form">
+  <!-- PDF Type Selection -->
+  <div class="pdf-type-selector">
+    <h3>PDF வகை தேர்வு செய்யவும்</h3>
+    <div class="pdf-types">
+      <div *ngFor="let type of pdfTypes" 
+           class="pdf-type-card"
+           [class.selected]="selectedPdfType === type.value"
+           (click)="selectPdfType(type.value)">
+        <h4>{{ type.label }}</h4>
+        <p>{{ type.description }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Birth Details Form -->
+  <div class="form-section">
+    <h3>பிறப்பு விவரங்கள்</h3>
+    
+    <div class="form-group">
+      <label for="name">பெயர் *</label>
+      <input 
+        type="text" 
+        id="name" 
+        formControlName="name"
+        [class.invalid]="isFieldInvalid('name')"
+        placeholder="உங்கள் பெயரை உள்ளிடவும்">
+      <span class="error" *ngIf="isFieldInvalid('name')">
+        {{ getErrorMessage('name') }}
+      </span>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="dob">பிறந்த தேதி *</label>
+        <input 
+          type="date" 
+          id="dob" 
+          formControlName="dob"
+          [class.invalid]="isFieldInvalid('dob')">
+        <span class="error" *ngIf="isFieldInvalid('dob')">
+          {{ getErrorMessage('dob') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="tob">பிறந்த நேரம் *</label>
+        <input 
+          type="time" 
+          id="tob" 
+          formControlName="tob"
+          [class.invalid]="isFieldInvalid('tob')">
+        <span class="error" *ngIf="isFieldInvalid('tob')">
+          {{ getErrorMessage('tob') }}
+        </span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="lat">அட்சரேகை *</label>
+        <input 
+          type="number" 
+          id="lat" 
+          formControlName="lat"
+          [class.invalid]="isFieldInvalid('lat')"
+          placeholder="13.0827"
+          step="0.0001">
+        <span class="error" *ngIf="isFieldInvalid('lat')">
+          {{ getErrorMessage('lat') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="lon">தீர்க்கரேகை *</label>
+        <input 
+          type="number" 
+          id="lon" 
+          formControlName="lon"
+          [class.invalid]="isFieldInvalid('lon')"
+          placeholder="80.2707"
+          step="0.0001">
+        <span class="error" *ngIf="isFieldInvalid('lon')">
+          {{ getErrorMessage('lon') }}
+        </span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="tz">நேர மண்டலம் *</label>
+      <input 
+        type="number" 
+        id="tz" 
+        formControlName="tz"
+        [class.invalid]="isFieldInvalid('tz')"
+        placeholder="5.5"
+        step="0.5">
+      <span class="error" *ngIf="isFieldInvalid('tz')">
+        {{ getErrorMessage('tz') }}
+      </span>
+    </div>
+  </div>
+
+  <button type="submit" class="submit-button" [disabled]="birthForm.invalid">
+    PDF உருவாக்கு
+    <span class="arrow">→</span>
+  </button>
+</form>

@@ -1,0 +1,6 @@
+<div class="loader-overlay" *ngIf="loading$ | async">
+  <div class="loader-container">
+    <div class="spinner"></div>
+    <p class="loader-message">{{ (message$ | async) || 'சுமை ஏற்றுகிறது...' }}</p>
+  </div>
+</div>

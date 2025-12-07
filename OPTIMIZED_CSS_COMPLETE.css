@@ -1,0 +1,589 @@
+/* ========================================================================
+   OPTIMIZED PDF TEMPLATE CSS - PRODUCTION READY
+   All spacing, alignment, and layout issues fixed
+   D9 Chart converted to South Indian 4x4 grid format
+   ======================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;700&display=swap');
+
+/* ========== RESET & BASE ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@page {
+  margin: 25mm 18mm;
+  size: A4;
+}
+
+html, body {
+  width: 100%;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 12pt;
+  line-height: 1.7;
+  color: #333;
+  background: #fff;
+}
+
+/* ========== PAGE BREAK CONTROL ========== */
+.avoid-break,
+table,
+.section-box,
+.kp-table-container,
+.kp-intro-card,
+.kp-intro-box,
+.planet-card,
+.planet-card-full,
+.birth-details,
+.report-text,
+.dasha-item,
+.friendship-section,
+.lagna-enhanced-container {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
+
+.page-break {
+  page-break-before: always !important;
+  break-before: page !important;
+}
+
+.page {
+  page-break-after: always;
+  padding: 15mm 12mm;
+  min-height: 250mm;
+}
+
+.page:last-child {
+  page-break-after: auto;
+}
+
+/* ========== TYPOGRAPHY ========== */
+h1 {
+  font-size: 24pt;
+  font-weight: 700;
+  color: #8B4513;
+  text-align: center;
+  margin: 0 0 20px 0;
+  border-bottom: 3px solid #8B4513;
+  padding-bottom: 10px;
+  page-break-after: avoid;
+}
+
+h2 {
+  font-size: 18pt;
+  font-weight: 700;
+  color: #8B4513;
+  margin: 20px 0 15px 0;
+  border-bottom: 2px solid #D2691E;
+  padding-bottom: 8px;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 14pt;
+  font-weight: 700;
+  color: #A0522D;
+  margin: 15px 0 10px 0;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-size: 12pt;
+  font-weight: 700;
+  color: #A0522D;
+  margin: 12px 0 8px 0;
+}
+
+p {
+  margin: 10px 0;
+  line-height: 1.8;
+}
+
+/* ========== LOGO & HEADER ========== */
+.logo-container {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.logo {
+  max-width: 180px;
+  height: auto;
+}
+
+/* ========== BIRTH DETAILS ========== */
+.birth-details {
+  background: #FFF8DC;
+  border: 2px solid #D2691E;
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.birth-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.detail-label {
+  font-weight: 700;
+  color: #8B4513;
+  min-width: 110px;
+  flex-shrink: 0;
+}
+
+.detail-value {
+  color: #333;
+  flex: 1;
+}
+
+/* ========== PLANET CARDS - GRID ========== */
+.planet-cards-grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 15px 0;
+  padding: 8px;
+}
+
+.planet-card-grid {
+  background: linear-gradient(135deg, #FFF8DC 0%, #FFFAF0 100%);
+  border: 2px solid #D2691E;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(139, 69, 19, 0.12);
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.planet-icon-small {
+  font-size: 24pt;
+  color: #D2691E;
+  margin-bottom: 6px;
+}
+
+.planet-name-small {
+  font-size: 11pt;
+  font-weight: 700;
+  color: #8B4513;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #D2691E;
+  padding-bottom: 4px;
+}
+
+.planet-info-mini {
+  font-size: 8.5pt;
+  color: #333;
+  line-height: 1.5;
+  margin: 4px 0;
+}
+
+.planet-info-mini div {
+  margin: 3px 0;
+}
+
+.planet-status-small {
+  font-size: 8.5pt;
+  font-weight: 700;
+  margin-top: 6px;
+  padding: 5px;
+  border-radius: 4px;
+}
+
+/* ========== TABLES ========== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+  background: #fff;
+  page-break-inside: avoid;
+}
+
+table thead {
+  background: #8B4513;
+  color: #fff;
+}
+
+table th {
+  padding: 10px 8px;
+  text-align: center;
+  font-weight: 700;
+  border: 1px solid #D2691E;
+  font-size: 11pt;
+}
+
+table td {
+  padding: 9px 8px;
+  border: 1px solid #D2691E;
+  vertical-align: middle;
+  text-align: center;
+  font-size: 10pt;
+}
+
+table tbody tr:nth-child(even) {
+  background: #FFF8DC;
+}
+
+table tbody tr:hover {
+  background: #FFE4B5;
+}
+
+/* ========== KP SECTION STYLES ========== */
+.kp-section {
+  page-break-before: always;
+}
+
+.kp-table {
+  font-size: 10pt;
+  page-break-inside: avoid;
+}
+
+.kp-table th {
+  font-size: 10.5pt;
+  text-align: center;
+  padding: 10px 6px;
+}
+
+.kp-table td {
+  font-size: 9.5pt;
+  text-align: center;
+  padding: 8px 6px;
+}
+
+.kp-intro-box {
+  background: linear-gradient(135deg, #FFF8DC 0%, #FFFAF0 100%);
+  border: 3px solid #D2691E;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 25px 0;
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.15);
+}
+
+.kp-intro-card {
+  background: linear-gradient(135deg, #FFF8DC 0%, #FFFAF0 100%);
+  border: 3px solid #D2691E;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 25px 0;
+  box-shadow: 0 6px 18px rgba(139, 69, 19, 0.15);
+}
+
+.kp-highlight {
+  background: #FFE4B5;
+  border-left: 5px solid #8B4513;
+  padding: 15px 18px;
+  margin: 18px 0;
+  border-radius: 5px;
+}
+
+.kp-table-container {
+  margin: 18px 0;
+  page-break-inside: avoid;
+}
+
+/* ========== CHART STYLES ========== */
+.chart-single-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 520px;
+  padding: 15px;
+  background: #FFF8DC;
+  border: 3px solid #D2691E;
+  border-radius: 12px;
+  margin: 15px auto;
+  box-shadow: 0 6px 12px rgba(139, 69, 19, 0.15);
+}
+
+.chart-image-wrapper-full {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+.chart-image-wrapper-full svg {
+  display: block;
+  margin: 0 auto;
+  width: 90% !important;
+  height: auto !important;
+  max-width: 440px !important;
+  object-fit: contain;
+}
+
+.chart-image-wrapper-full svg text {
+  font-family: 'Noto Sans Tamil', sans-serif !important;
+  fill: #000 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.3px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.chart-image-wrapper-full svg line,
+.chart-image-wrapper-full svg path,
+.chart-image-wrapper-full svg polyline {
+  stroke: #333 !important;
+  stroke-width: 1.8 !important;
+}
+
+/* ========== D9 NAVAMSA CHART - SOUTH INDIAN 4x4 GRID ========== */
+.d9-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 0;
+  background: #8B4513;
+  border: 3px solid #8B4513;
+  margin: 20px auto;
+  max-width: 480px;
+  aspect-ratio: 1;
+}
+
+.d9-chart-cell {
+  background: #fff;
+  border: 1.5px solid #D2691E;
+  padding: 12px 8px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 10pt;
+  position: relative;
+}
+
+.d9-chart-cell-empty {
+  background: #FFF8DC;
+}
+
+.d9-chart-cell-header {
+  font-weight: 700;
+  color: #8B4513;
+  margin-bottom: 6px;
+  font-size: 11pt;
+}
+
+.d9-chart-cell-content {
+  font-size: 9pt;
+  color: #333;
+  line-height: 1.4;
+}
+
+/* ========== DASHA SECTION ========== */
+.dasha-section {
+  margin: 15px 0;
+}
+
+.dasha-item {
+  background: #FFF8DC;
+  border-left: 4px solid #8B4513;
+  padding: 14px 18px;
+  margin: 12px 0;
+  border-radius: 6px;
+}
+
+.dasha-level {
+  font-weight: 700;
+  color: #8B4513;
+  font-size: 11pt;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #D2691E;
+}
+
+.dasha-planet {
+  font-weight: 700;
+  color: #333;
+  font-size: 13pt;
+  margin-bottom: 6px;
+}
+
+.dasha-period {
+  color: #666;
+  font-size: 10pt;
+  font-style: italic;
+}
+
+/* ========== REPORT TEXT ========== */
+.report-text {
+  text-align: justify;
+  line-height: 1.8;
+  padding: 15px;
+  background: #FFFAF0;
+  border-radius: 6px;
+  margin: 15px 0;
+}
+
+.section-box {
+  margin: 18px 0;
+  page-break-inside: avoid;
+}
+
+/* ========== LAGNA SECTION ========== */
+.lagna-enhanced-container {
+  display: flex;
+  gap: 18px;
+  margin: 18px 0;
+  align-items: flex-start;
+}
+
+.lagna-image-section {
+  flex: 0 0 220px;
+  text-align: center;
+}
+
+.lagna-zodiac-image {
+  width: 200px;
+  height: 200px;
+  border: 3px solid #D2691E;
+  border-radius: 12px;
+  padding: 10px;
+  background: linear-gradient(135deg, #FFF8DC 0%, #FFFAF0 100%);
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lagna-zodiac-image img {
+  max-width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.lagna-info-section {
+  flex: 1;
+}
+
+.lagna-info-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFF8DC;
+  border: 2px solid #D2691E;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.lagna-info-table tr {
+  border-bottom: 1px solid #D2691E;
+}
+
+.lagna-info-table tr:last-child {
+  border-bottom: none;
+}
+
+.lagna-info-table td {
+  padding: 10px 14px;
+  border: none;
+  font-size: 11pt;
+}
+
+.lagna-info-table td:first-child {
+  font-weight: 700;
+  color: #8B4513;
+  width: 40%;
+  background: #FFE4B5;
+}
+
+.lagna-info-table td:last-child {
+  color: #333;
+  background: #FFFAF0;
+}
+
+.lagna-description-box {
+  background: linear-gradient(135deg, #FFF8DC 0%, #FFFAF0 100%);
+  border: 2px solid #D2691E;
+  border-radius: 8px;
+  padding: 18px;
+  margin: 18px 0;
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.1);
+}
+
+.lagna-quote {
+  background: #FFE4B5;
+  border-left: 4px solid #8B4513;
+  padding: 14px 18px;
+  margin: 15px 0;
+  font-style: italic;
+  border-radius: 5px;
+  line-height: 1.7;
+}
+
+/* ========== DIVIDER ========== */
+.section-divider {
+  height: 2px;
+  background: linear-gradient(to right, transparent, #D2691E, transparent);
+  margin: 25px 0;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 18px;
+  border-top: 2px solid #D2691E;
+  color: #666;
+  font-size: 11pt;
+}
+
+/* ========== STATUS COLORS ========== */
+.status-beneficial {
+  background: #90EE90;
+  color: #006400;
+}
+
+.status-malefic {
+  background: #FFB6C1;
+  color: #8B0000;
+}
+
+.status-neutral {
+  background: #FFE4B5;
+  color: #8B4513;
+}
+
+.status-retrograde {
+  background: #FFA500;
+  color: #fff;
+}
+
+/* ========== PRINT MEDIA ========== */
+@media print {
+  .page {
+    page-break-after: always;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  h1, h2, h3 {
+    page-break-after: avoid;
+  }
+}

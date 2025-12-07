@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ஜாதக அறிக்கை</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans Tamil', sans-serif;
+      font-size: 12pt;
+      line-height: 1.6;
+      color: #333;
+      background: #fff;
+    }
+
+    .page {
+      page-break-after: always;
+      padding: 20mm 15mm;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    h1 {
+      font-size: 24pt;
+      font-weight: 700;
+      color: #8B4513;
+      text-align: center;
+      margin-bottom: 20px;
+      border-bottom: 3px solid #8B4513;
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 18pt;
+      font-weight: 700;
+      color: #8B4513;
+      margin-top: 25px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #D2691E;
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 14pt;
+      font-weight: 700;
+      color: #A0522D;
+      margin-top: 15px;
+      margin-bottom: 10px;
+    }
+
+    .logo-container {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      max-width: 200px;
+      height: auto;
+    }
+
+    .birth-details {
+      background: #FFF8DC;
+      border: 2px solid #D2691E;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+
+    .birth-details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: baseline;
+    }
+
+    .detail-label {
+      font-weight: 700;
+      color: #8B4513;
+      margin-right: 8px;
+      min-width: 120px;
+    }
+
+    .detail-value {
+      color: #333;
+    }
+
+    /* Planetary Diagram Styles - Horizontal Layout */
+    .planet-card-page {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 600px;
+      padding: 40px;
+    }
+
+    .planet-card {
+      background: #fff;
+      border: 4px solid #D2691E;
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      width: 100%;
+      max-width: 700px;
+      box-shadow: 0 4px 16px rgba(139, 69, 19, 0.2);
+    }
+
+    .planet-icon {
+      font-size: 80pt;
+      margin-bottom: 20px;
+      color: #D2691E;
+    }
+
+    .planet-name {
+      font-size: 28pt;
+      font-weight: 700;
+      color: #8B4513;
+      margin-bottom: 30px;
+    }
+
+    .planet-info {
+      font-size: 16pt;
+      color: #333;
+      line-height: 2;
+      margin: 20px 0;
+    }
+
+    .planet-info-item {
+      margin: 15px 0;
+      padding: 10px;
+      background: #FFF8DC;
+      border-radius: 8px;
+    }
+
+    .planet-status {
+      font-size: 18pt;
+      font-weight: 700;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .status-beneficial {
+      background: #90EE90;
+      color: #006400;
+    }
+
+    .status-malefic {
+      background: #FFB6C1;
+      color: #8B0000;
+    }
+
+    .status-neutral {
+      background: #FFE4B5;
+      color: #8B4513;
+    }
+
+    .status-retrograde {
+      background: #FFA500;
+      color: #fff;
+    }
+
+    /* Planet Card - Full Page Horizontal Layout */
+    .planet-card-full {
+      background: linear-gradient(135deg, #FFF8DC 0%, #FFFAF0 100%);
+      border: 4px solid #D2691E;
+      border-radius: 20px;
+      padding: 40px;
+      margin: 30px auto;
+      max-width: 800px;
+      box-shadow: 0 8px 24px rgba(139, 69, 19, 0.2);
+    }
+
+    .planet-icon-large {
+      font-size: 120pt;
+      text-align: center;
+      color: #D2691E;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .planet-name-large {
+      font-size: 36pt;
+      font-weight: 700;
+      color: #8B4513;
+      text-align: center;
+      margin-bottom: 40px;
+      border-bottom: 3px solid #D2691E;
+      padding-bottom: 15px;
+    }
+
+    .planet-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    .planet-info-row {
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 10px;
+      border-left: 4px solid #D2691E;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .planet-info-label {
+      font-weight: 700;
+      color: #8B4513;
+      font-size: 14pt;
+    }
+
+    .planet-info-value {
+      color: #333;
+      font-size: 14pt;
+    }
+
+    .planet-status-large {
+      font-size: 18pt;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 30px;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    /* Planet Cards - 3x3 Grid on ONE page - COMPACT */
+    .planet-cards-grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 15px 0;
+      padding: 10px;
+    }
+
+    .planet-card-grid {
+      background: linear-gradient(135deg, #FFF8DC 0%, #FFFAF0 100%);
+      border: 2px solid #D2691E;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(139, 69, 19, 0.1);
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .planet-icon-small {
+      font-size: 24pt;
+      color: #D2691E;
+      margin-bottom: 5px;
+    }
+
+    .planet-name-small {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #8B4513;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #D2691E;
+      padding-bottom: 3px;
+    }
+
+    .planet-info-mini {
+      font-size: 8pt;
+      color: #333;
+      line-height: 1.4;
+      margin: 5px 0;
+    }
+
+    .planet-info-mini div {
+      margin: 2px 0;
+    }
+
+    .planet-status-small {
+      font-size: 8pt;
+      font-weight: 700;
+      margin-top: 5px;
+      padding: 4px;
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      background: #fff;
+    }
+
+    table thead {
+      background: #8B4513;
+      color: #fff;
+    }
+
+    table th {
+      padding: 12px;
+      text-align: left;
+      font-weight: 700;
+      border: 1px solid #D2691E;
+    }
+
+    table td {
+      padding: 10px 12px;
+      border: 1px solid #D2691E;
+    }
+
+    table tbody tr:nth-child(even) {
+      background: #FFF8DC;
+    }
+
+    table tbody tr:hover {
+      background: #FFE4B5;
+    }
+
+    .chart-container {
+      margin: 20px 0;
+      padding: 15px;
+      background: #FFF8DC;
+      border: 2px solid #D2691E;
+      border-radius: 8px;
+    }
+
+    /* Chart Section Container */
+    .chart-single-page {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 550px;
+      padding: 10px;
+      background: #FFF8DC;
+      border: 3px solid #D2691E;
+      border-radius: 12px;
+      margin: 10px auto;
+      box-shadow: 0 6px 12px rgba(139, 69, 19, 0.2);
+    }
+
+    /* Wrapper for Centering SVG Chart */
+    .chart-image-wrapper-full {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+
+      /* Centering */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      margin: 0 auto;
+
+      /* Reduced padding (right & bottom slightly reduced) */
+      padding: 12px 6px 3px 6px;
+      /* Top, Right, Bottom, Left */
+    }
+
+    /* SVG Chart Scaling and Alignment */
+    .chart-image-wrapper-full svg {
+      display: block;
+      margin: 0 auto;
+
+      width: 90% !important;
+      height: auto !important;
+      max-width: 450px !important;
+
+      object-fit: contain;
+      preserveAspectRatio: xMidYMid meet;
+    }
+
+    /* Tamil Text Styling */
+    .chart-image-wrapper-full svg text {
+      font-family: 'Noto Sans Tamil', sans-serif !important;
+      fill: black !important;
+      font-size: 14px !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.3px;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+
+    /* Lines */
+    .chart-image-wrapper-full svg line,
+    .chart-image-wrapper-full svg path,
+    .chart-image-wrapper-full svg polyline {
+      stroke: #333 !important;
+      stroke-width: 1.8 !important;
+    }
+
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: #D2691E;
+      border: 2px solid #8B4513;
+      margin: 15px 0;
+    }
+
+    .chart-cell {
+      background: #fff;
+      padding: 15px 10px;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 10pt;
+    }
+
+    .chart-cell-header {
+      font-weight: 700;
+      color: #8B4513;
+      margin-bottom: 5px;
+    }
+
+    .chart-cell-content {
+      font-size: 9pt;
+      color: #333;
+    }
+
+    .friendship-section {
+      margin: 30px 0;
+      page-break-inside: avoid;
+    }
+
+    .friendship-section h3 {
+      text-align: center;
+      background: linear-gradient(135deg, #D2691E 0%, #8B4513 100%);
+      color: white;
+      padding: 12px;
+      border-radius: 8px 8px 0 0;
+      margin: 0;
+      font-size: 16pt;
+    }
+
+    .friendship-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0;
+      background: #fff;
+      font-size: 10pt;
+      border: 3px solid #D2691E;
+      border-radius: 0 0 8px 8px;
+      overflow: hidden;
+    }
+
+    .friendship-table thead {
+      background: linear-gradient(135deg, #D2691E 0%, #8B4513 100%);
+      color: #fff;
+    }
+
+    .friendship-table th {
+      padding: 12px 8px;
+      text-align: center;
+      font-weight: 700;
+      border: 1px solid #8B4513;
+      font-size: 11pt;
+    }
+
+    .friendship-table td {
+      text-align: center;
+      padding: 10px 8px;
+      border: 1px solid #D2691E;
+      font-size: 10pt;
+    }
+
+    .friendship-table tbody tr:nth-child(even) {
+      background: #FFF8DC;
+    }
+
+    .friendship-table tbody tr:hover {
+      background: #FFE4B5;
+    }
+
+    .friendship-table tbody tr td:first-child {
+      font-weight: 700;
+      background: #FFF8DC;
+      color: #8B4513;
+    }
+
+    .dasha-section {
+      margin: 15px 0;
+    }
+
+    .dasha-item {
+      background: #FFF8DC;
+      border-left: 4px solid #8B4513;
+      padding: 15px 20px;
+      margin: 15px 0;
+      border-radius: 8px;
+    }
+
+    .dasha-level {
+      font-weight: 700;
+      color: #8B4513;
+      font-size: 12pt;
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #D2691E;
+    }
+
+    .dasha-planet {
+      font-weight: 700;
+      color: #333;
+      font-size: 14pt;
+      margin-bottom: 8px;
+    }
+
+    .dasha-period {
+      color: #666;
+      font-size: 11pt;
+      font-style: italic;
+    }
+
+    .report-text {
+      text-align: justify;
+      line-height: 1.8;
+      padding: 15px;
+      background: #FFFAF0;
+      border-radius: 8px;
+      margin: 15px 0;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 50px;
+      padding: 20px;
+      border-top: 2px solid #D2691E;
+      color: #666;
+    }
+
+    .section-divider {
+      height: 2px;
+      background: linear-gradient(to right, transparent, #D2691E, transparent);
+      margin: 30px 0;
+    }
+    
+    /* Enhanced Lagna Page Styles */
+    .lagna-enhanced-container {
+      display: flex;
+      gap: 20px;
+      margin: 20px 0;
+      align-items: flex-start;
+    }
+    
+    .lagna-image-section {
+      flex: 0 0 250px;
+      text-align: center;
+    }
+    
+    .lagna-zodiac-image {
+      width: 220px;
+      height: 220px;
+      border: 3px solid #D2691E;
+      border-radius: 15px;
+      padding: 10px;
+      background: linear-gradient(135deg, #FFF8DC 0%, #FFFAF0 100%);
+      box-shadow: 0 4px 12px rgba(139, 69, 19, 0.2);
+    }
+    
+    .lagna-info-section {
+      flex: 1;
+    }
+    
+    .lagna-info-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFF8DC;
+      border: 2px solid #D2691E;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .lagna-info-table tr {
+      border-bottom: 1px solid #D2691E;
+    }
+    
+    .lagna-info-table tr:last-child {
+      border-bottom: none;
+    }
+    
+    .lagna-info-table td {
+      padding: 12px 15px;
+      border: none;
+    }
+    
+    .lagna-info-table td:first-child {
+      font-weight: 700;
+      color: #8B4513;
+      width: 40%;
+      background: #FFE4B5;
+    }
+    
+    .lagna-info-table td:last-child {
+      color: #333;
+      background: #FFFAF0;
+    }
+    
+    .lagna-description-box {
+      background: linear-gradient(135deg, #FFF8DC 0%, #FFFAF0 100%);
+      border: 2px solid #D2691E;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: 0 2px 8px rgba(139, 69, 19, 0.1);
+    }
+    
+    .lagna-quote {
+      background: #FFE4B5;
+      border-left: 4px solid #8B4513;
+      padding: 15px 20px;
+      margin: 15px 0;
+      font-style: italic;
+      border-radius: 5px;
+    }
+
+    @media print {
+      .page {
+        page-break-after: always;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Page 1: Logo and Birth Details -->
+  <div class="page">
+    <div class="logo-container">
+      <img src="{{logoImage}}" alt="Logo" class="logo">
+    </div>
+
+    <h1>ஜாதக அறிக்கை</h1>
+
+    <div class="birth-details">
+      <h2>பிறப்புத் தகவல்கள்</h2>
+      <div class="birth-details-grid">
+        <div class="detail-item">
+          <span class="detail-label">பெயர்:</span>
+          <span class="detail-value">{{name}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">பிறந்த தேதி:</span>
+          <span class="detail-value">{{birthDate}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">பிறந்த நேரம்:</span>
+          <span class="detail-value">{{birthTime}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">அட்சரேகை:</span>
+          <span class="detail-value">{{birthLatitude}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">தீர்க்கரேகை:</span>
+          <span class="detail-value">{{birthLongitude}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">நேர மண்டலம்:</span>
+          <span class="detail-value">{{birthTimezone}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">அயனாம்சம்:</span>
+          <span class="detail-value">{{ayanamsha}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">சூரிய உதயம்:</span>
+          <span class="detail-value">{{sunrise}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">சூரிய அஸ்தமனம்:</span>
+          <span class="detail-value">{{sunset}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 2: Panchang Details -->
+  <div class="page">
+    <h2>பஞ்சாங்க விவரங்கள்</h2>
+
+    <div class="birth-details">
+      <div class="birth-details-grid">
+        <div class="detail-item">
+          <span class="detail-label">வாரம்:</span>
+          <span class="detail-value">{{panchangDay}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">திதி:</span>
+          <span class="detail-value">{{panchangTithi}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">நட்சத்திரம்:</span>
+          <span class="detail-value">{{panchangNakshatra}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">யோகம்:</span>
+          <span class="detail-value">{{panchangYog}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">கரணம்:</span>
+          <span class="detail-value">{{panchangKaran}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">வேத சூரிய உதயம்:</span>
+          <span class="detail-value">{{panchangVedicSunrise}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">வேத சூரிய அஸ்தமனம்:</span>
+          <span class="detail-value">{{panchangVedicSunset}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="report-text" style="margin-top: 30px;">
+      <h3>பஞ்சாங்கம் பற்றி</h3>
+      <p>பஞ்சாங்கம் என்பது இந்து நாட்காட்டியின் ஐந்து முக்கிய அம்சங்களை உள்ளடக்கியது. இது வாரம், திதி, நட்சத்திரம்,
+        யோகம் மற்றும் கரணம் ஆகியவற்றை குறிக்கிறது. இவை ஒவ்வொன்றும் ஜோதிட கணக்கீடுகளில் முக்கிய பங்கு வகிக்கின்றன.</p>
+    </div>
+  </div>
+
+  <!-- Page 3: Ghat Chakra -->
+  <div class="page">
+    <h2>கட சக்ரம்</h2>
+
+    <div class="birth-details">
+      <div class="birth-details-grid">
+        <div class="detail-item">
+          <span class="detail-label">மாதம்:</span>
+          <span class="detail-value">{{ghatMonth}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">திதி:</span>
+          <span class="detail-value">{{ghatTithi}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">வாரம்:</span>
+          <span class="detail-value">{{ghatDay}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">நட்சத்திரம்:</span>
+          <span class="detail-value">{{ghatNakshatra}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">யோகம்:</span>
+          <span class="detail-value">{{ghatYog}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">கரணம்:</span>
+          <span class="detail-value">{{ghatKaran}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">பஹர்:</span>
+          <span class="detail-value">{{ghatPahar}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">சந்திரன்:</span>
+          <span class="detail-value">{{ghatMoon}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="report-text" style="margin-top: 30px;">
+      <h3>கட சக்ரம் பற்றி</h3>
+      <p>கட சக்ரம் என்பது ஒரு முக்கியமான ஜோதிட கணக்கீட்டு முறையாகும். இது நல்ல மற்றும் கெட்ட நேரங்களை தீர்மானிக்க
+        பயன்படுகிறது. இது பஞ்சாங்கத்தின் அடிப்படையில் கணக்கிடப்படுகிறது.</p>
+    </div>
+  </div>
+
+  <!-- Page 4: Planetary Positions -->
+  <div class="page">
+    <h2>கிரக நிலைகள்</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>கிரகம்</th>
+          <th>ராசி</th>
+          <th>பாகை</th>
+          <th>நட்சத்திரம்</th>
+          <th>வீடு</th>
+          <th>வக்கிரம்</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{planetRows}}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Page 5: Planet Cards Grid -->
+  <div class="page">
+    <h2>கிரக விவரங்கள்</h2>
+    {{planetCards}}
+  </div>
+
+  <!-- Page 6: D1 Chart (Rasi) - Full Page -->
+  <div class="page">
+    <h2>ராசி சக்கரம் (D1)</h2>
+
+    <div class="chart-single-page">
+      <div class="chart-image-wrapper-full">
+        {{d1ChartImage}}
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 7: D9 Chart (Navamsa) - Full Page -->
+  <div class="page">
+    <h2>நவாம்ச சக்கரம் (D9)</h2>
+
+    <div class="chart-single-page">
+      <div class="chart-image-wrapper-full">
+        {{d9ChartImage}}
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 8: Vimshottari Dasha Details -->
+  <div class="page">
+    <h2>தற்போதைய விம்ஷோத்தரி தசை விவரங்கள்</h2>
+    <div class="dasha-section">
+      {{dashaItems}}
+    </div>
+  </div>
+
+  <!-- Page 9: Moon Sign Details -->
+  <div class="page">
+    <h2>விம்ஷோத்தரி தசை பற்றி</h2>
+    <div class="report-text" style="margin-top: 30px;">
+      <p>விம்ஷோத்தரி தசை முறை வேத ஜோதிடத்தில் மிக முக்கியமான கால அளவீட்டு முறையாகும். இது ஒன்பது கிரகங்களின் காலங்களை
+        அடிப்படையாகக் கொண்டது. ஒவ்வொரு கிரகத்தின் தசை காலமும் அந்த கிரகத்தின் தன்மைகளை பிரதிபலிக்கும். இந்த காலங்களில்
+        நடக்கும் நிகழ்வுகள் அந்த கிரகத்தின் நிலையை பொறுத்து அமையும்.</p>
+    </div>
+  </div>
+
+  <!-- Page 10: Moon Sign Details -->
+  <div class="page">
+    <h2>சந்திர ராசி விவரங்கள்</h2>
+
+    <div class="birth-details">
+      <div class="birth-details-grid">
+        <div class="detail-item">
+          <span class="detail-label">சந்திர ராசி:</span>
+          <span class="detail-value">{{moonSign}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">நட்சத்திரம்:</span>
+          <span class="detail-value">{{nakshatra}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">பாதம்:</span>
+          <span class="detail-value">{{pada}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="report-text" style="margin-top: 30px;">
+      <h3>சந்திர ராசி பற்றி</h3>
+      <p>சந்திர ராசி என்பது பிறந்த நேரத்தில் சந்திரன் இருக்கும் ராசியைக் குறிக்கிறது. இது ஒருவரின் மன நிலை, உணர்ச்சிகள்
+        மற்றும் உள்ளார்ந்த குணாதிசயங்களை பிரதிபலிக்கிறது. சந்திர ராசி ஜோதிட கணக்கீடுகளில் மிக முக்கியமான பங்கு
+        வகிக்கிறது.</p>
+      <p style="margin-top: 15px;">நட்சத்திரம் மற்றும் பாதம் ஆகியவை மேலும் துல்லியமான கணிப்புகளுக்கு உதவுகின்றன. ஒவ்வொரு
+        நட்சத்திரமும் நான்கு பாதங்களாக பிரிக்கப்பட்டுள்ளது.</p>
+    </div>
+  </div>
+
+  <!-- Page 11: Enhanced Ascendant Report -->
+  <div class="page">
+    <h2 style="text-align: center; border-bottom: 3px solid #D2691E; padding-bottom: 10px;">லக்ன அறிக்கை</h2>
+    
+    <div class="lagna-enhanced-container">
+      <!-- Left: Zodiac Image -->
+      <div class="lagna-image-section">
+        <div class="lagna-zodiac-image">
+          <img src="{{lagnaImage}}" alt="Lagna Image" style="max-width: 100%; max-height: 300px; object-fit: contain; border-radius: 10px;" />
+          <div style="font-size: 18pt; font-weight: 700; color: #8B4513; margin-top: 10px;">{{ascendant}}</div>
+        </div>
+      </div>
+      
+      <!-- Right: Information Table -->
+      <div class="lagna-info-section">
+        <h3 style="color: #8B4513; margin-bottom: 10px;">லக்ன அறிக்கை : {{ascendantName}}</h3>
+        <table class="lagna-info-table">
+          <tr>
+            <td>அதிபதி:</td>
+            <td>{{lagnaLord}}</td>
+          </tr>
+          <tr>
+            <td>தேச நாள்:</td>
+            <td>{{lagnaDay}}</td>
+          </tr>
+          <tr>
+            <td>சின்னம்:</td>
+            <td>{{lagnaSymbolName}}</td>
+          </tr>
+          <tr>
+            <td>பண்புகள்:</td>
+            <td>{{lagnaElement}}</td>
+          </tr>
+          <tr>
+            <td>அமைப்பு:</td>
+            <td>{{lagnaQuality}}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    
+    <!-- Description Box -->
+    <div class="lagna-description-box">
+      <p style="line-height: 1.8; text-align: justify;">{{ascendantReport}}</p>
+    </div>
+    
+    <!-- Quote/Highlight -->
+    <div class="lagna-quote">
+      <p style="margin: 0;">{{lagnaQuote}}</p>
+      <p style="font-size: 11pt; line-height: 1.7;">லக்னம் என்பது பிறந்த நேரத்தில் கிழக்கு திசையில் உதயமாகும் ராசியாகும். இது ஜாதகத்தின் அடிப்படையாக கருதப்படுகிறது.</p>
+    </div>
+
+
+  <!-- Page 12: Final Page - Footer -->
+  <div class="page">
+    <div class="section-divider"></div>
+    <h2>இறுதி பக்கம்</h2>
+    <div class="footer">
+      <p>இந்த ஜாதக அறிக்கை வேத ஜோதிட கணக்கீடுகளின் அடிப்படையில் தயாரிக்கப்பட்டது.</p>
+      <p style="margin-top: 15px;">{{footerText}}</p>
+      <p style="margin-top: 30px; font-size: 10pt; color: #999;">
+        உருவாக்கப்பட்ட தேதி: {{generatedDate}}
+      </p>
+    </div>
+  </div>
+
+</body>
+
+</html>

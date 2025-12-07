@@ -1,0 +1,73 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">ஜோதிட PDF உருவாக்கி</h1>
+      <p class="hero-subtitle">உங்கள் ஜாதகத்தை தமிழில் PDF வடிவில் பெறுங்கள்</p>
+      <button class="cta-button" routerLink="/generate">
+        இப்போது உருவாக்கு
+        <span class="arrow">→</span>
+      </button>
+    </div>
+    <div class="hero-image">
+      <div class="zodiac-circle">
+        <span class="zodiac-icon">♈</span>
+        <span class="zodiac-icon">♉</span>
+        <span class="zodiac-icon">♊</span>
+        <span class="zodiac-icon">♋</span>
+        <span class="zodiac-icon">♌</span>
+        <span class="zodiac-icon">♍</span>
+        <span class="zodiac-icon">♎</span>
+        <span class="zodiac-icon">♏</span>
+        <span class="zodiac-icon">♐</span>
+        <span class="zodiac-icon">♑</span>
+        <span class="zodiac-icon">♒</span>
+        <span class="zodiac-icon">♓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2 class="section-title">சிறப்பு அம்சங்கள்</h2>
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let feature of features">
+        <div class="feature-icon">{{ feature.icon }}</div>
+        <h3 class="feature-title">{{ feature.title }}</h3>
+        <p class="feature-description">{{ feature.description }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works">
+    <h2 class="section-title">எப்படி வேலை செய்கிறது?</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>பிறப்பு விவரங்களை நிரப்பவும்</h3>
+        <p>உங்கள் பெயர், பிறந்த தேதி, நேரம் மற்றும் இடத்தை உள்ளிடவும்</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>PDF உருவாக்கவும்</h3>
+        <p>சில நொடிகளில் உங்கள் ஜாதக PDF தயாராகும்</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>பதிவிறக்கம் செய்யவும்</h3>
+        <p>உங்கள் PDF ஐ பதிவிறக்கம் செய்து சேமிக்கவும்</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <h2>உங்கள் ஜாதகத்தை இப்போது பெறுங்கள்</h2>
+    <p>இலவசமாக உங்கள் விரிவான ஜோதிட அறிக்கையை PDF வடிவில் பெறுங்கள்</p>
+    <button class="cta-button" routerLink="/generate">
+      தொடங்குங்கள்
+      <span class="arrow">→</span>
+    </button>
+  </section>
+</div>

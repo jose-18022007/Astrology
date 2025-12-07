@@ -1,0 +1,33 @@
+# Environment variables
+.env
+.env.local
+.env.backup
+backend/.env
+
+# Node modules
+node_modules/
+*/node_modules/
+
+# Build outputs
+dist/
+build/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test outputs
+coverage/
+*.test.js.snap
+
+# Generated PDFs (optional - uncomment if you don't want to track PDFs)
+# *.pdf
+
+# Cache
+.cache/
+*.cache
